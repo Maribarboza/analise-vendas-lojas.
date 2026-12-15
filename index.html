@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Dashboard de desempenho de vendas por unidade" />
+    <title>Análise de Vendas | Dashboard Executivo</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%234d70e8%22/><text x=%2232%22 y=%2241%22 text-anchor=%22middle%22 font-size=%2224%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22700%22>AV</text></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar" aria-label="Navegação principal">
+      <a class="brand" href="#visao-geral" aria-label="Ir para visão geral">
+        <span class="brand-mark" aria-hidden="true">AV</span>
+        <span>Vendas</span>
+      </a>
+      <nav>
+        <a class="nav-link active" href="#visao-geral">
+          <span aria-hidden="true">⌂</span> Visão geral
+        </a>
+        <a class="nav-link" href="#desempenho">
+          <span aria-hidden="true">▥</span> Desempenho
+        </a>
+        <a class="nav-link" href="#insights">
+          <span aria-hidden="true">◇</span> Insights
+        </a>
+      </nav>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">DASHBOARD EXECUTIVO</p>
+          <h1>Desempenho de vendas</h1>
+        </div>
+        <label class="period-filter">
+          <span>Período</span>
+          <select id="period-filter" aria-label="Filtrar por período">
+            <option value="all">Jan–Mar 2025</option>
+            <option value="2025-01">Janeiro 2025</option>
+            <option value="2025-02">Fevereiro 2025</option>
+            <option value="2025-03">Março 2025</option>
+          </select>
+        </label>
+      </header>
+
+      <section id="visao-geral" class="kpi-grid" aria-label="Indicadores principais">
+        <article class="kpi-card">
+          <div class="kpi-icon" aria-hidden="true">R$</div>
+          <div>
+            <p>Vendas totais</p>
+            <strong id="total-sales">—</strong>
+            <span id="total-variation" class="kpi-detail">Comparado à meta</span>
+          </div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-icon purple" aria-hidden="true">Ø</div>
+          <div>
+            <p>Média por loja</p>
+            <strong id="average-sales">—</strong>
+            <span class="kpi-detail">Em 5 unidades</span>
+          </div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-icon green" aria-hidden="true">↑</div>
+          <div>
+            <p>Melhor desempenho</p>
+            <strong id="best-store">—</strong>
+            <span id="best-store-value" class="kpi-detail">—</span>
+          </div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-icon amber" aria-hidden="true">↓</div>
+          <div>
+            <p>Ponto de atenção</p>
+            <strong id="worst-store">—</strong>
+            <span id="worst-store-value" class="kpi-detail">—</span>
+          </div>
+        </article>
+      </section>
+
+      <section id="desempenho" class="dashboard-grid">
+        <article class="panel chart-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">COMPARAÇÃO</p>
+              <h2>Vendas por unidade</h2>
+            </div>
+            <div class="legend"><span></span> Volume de vendas</div>
+          </div>
+          <div id="bar-chart" class="bar-chart" role="img" aria-label="Gráfico de vendas por loja"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">RANKING</p>
+              <h2>Posicionamento</h2>
+            </div>
+          </div>
+          <div id="ranking" class="ranking" aria-live="polite"></div>
+        </article>
+      </section>
+
+      <section class="dashboard-grid table-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">DETALHAMENTO</p>
+              <h2>Desempenho das lojas</h2>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Unidade</th>
+                  <th scope="col">Vendas</th>
+                  <th scope="col">Meta</th>
+                  <th scope="col">Atingimento</th>
+                  <th scope="col">Situação</th>
+                </tr>
+              </thead>
+              <tbody id="store-table"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article id="insights" class="panel insights-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">ANÁLISE</p>
+              <h2>Insights estratégicos</h2>
+            </div>
+          </div>
+          <div id="insights-list" class="insights-list" aria-live="polite"></div>
+        </article>
+      </section>
+    </main>
+
+    <div id="error-message" class="error-message" role="alert" hidden></div>
+    <script src="app.js"></script>
+  </body>
+</html>
