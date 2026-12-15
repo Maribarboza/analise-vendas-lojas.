@@ -2,14 +2,14 @@
 
 ## 📌 Sobre o Projeto
 
-Este projeto apresenta uma análise exploratória e comparativa do volume de vendas de cinco unidades comerciais (Lojas A, B, C, D e E). O objetivo principal foi avaliar a performance individual de cada loja, calcular os indicadores gerais da operação e estruturar recomendações estratégicas para apoiar a tomada de decisão gerencial.
+Este projeto apresenta uma análise exploratória e comparativa do volume de vendas de cinco unidades comerciais (Lojas A, B, C, D e E). O objetivo principal foi avaliar o desempenho individual de cada loja, calcular os indicadores gerais da operação e estruturar recomendações estratégicas para apoiar a tomada de decisão gerencial.
 
 ---
 
 ## 🎯 Objetivos da Análise
 
 * Consolidar o volume total de vendas da empresa.
-* Identificar a unidade de melhor e de pior desempenho comercial.
+* Identificar as unidades de melhor e pior desempenho comercial.
 * Calcular a média de vendas entre as lojas para estabelecer uma linha de base (benchmark interno).
 * Propor ações práticas de melhoria operacional e replicação de boas práticas.
 
@@ -26,8 +26,6 @@ Abaixo estão os resultados apurados por unidade:
 | **Loja D** | 15.000 | Na média (0%) |
 | **Loja A** | 12.000 | Abaixo da média (-20%) |
 | **Loja C** | 9.000 | Abaixo da média (-40%) |
-
-*(Opcional: se enviares o print do gráfico para `assets/grafico-vendas.png`, adiciona aqui em baixo: `![Gráfico de Vendas por Loja](assets/grafico-vendas.png)`)*
 
 ### Principais Indicadores (KPIs)
 
