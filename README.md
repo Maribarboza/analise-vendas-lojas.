@@ -1,39 +1,74 @@
-# Analise de Desempenho de Vendas por Unidade
+# Análise de vendas por loja
 
-Dashboard executivo responsivo para acompanhar o volume de vendas de cinco unidades comerciais. O projeto consolida dados mensais, calcula metas e apresentacao de KPIs, ranking, comparacoes e insights acionaveis.
+Dashboard interativo e projeto de análise de dados para comparar vendas de cinco lojas. Explore indicadores, ranking, metas e insights em uma interface responsiva, ou execute o relatório analítico em Python.
 
-## Dashboard online
+**[Abrir o dashboard online](https://maribarboza.github.io/analise-vendas-lojas./)** · **[Ver código-fonte](https://github.com/Maribarboza/analise-vendas-lojas.)**
 
-O dashboard e publicado pelo GitHub Pages sempre que as alteracoes da interface chegam a branch `main`.
-Na primeira publicacao, em **Settings → Pages**, selecione **GitHub Actions** como origem de build:
+> **English:** An interactive sales analysis dashboard for comparing five stores, with KPIs, rankings, monthly filters and a Python report.
 
-**https://maribarboza.github.io/analise-vendas-lojas./**
+## O que você encontra
 
-O primeiro deploy pode levar alguns minutos. Se a publicacao ainda nao estiver ativa, confira a execucao de **Publicar dashboard** na aba **Actions** do repositorio.
+- Indicadores de vendas totais, média por loja e destaques de desempenho.
+- Gráfico comparativo, ranking e detalhamento de metas por unidade.
+- Filtro mensal e insights para apoiar decisões comerciais.
+- Relatório reproduzível em Python e testes automatizados.
+- Interface responsiva, sem dependências de build no navegador.
 
-## Como executar
+## Resultado consolidado
+
+Os totais abaixo são os valores consolidados apresentados na análise original para as cinco lojas:
+
+| Loja | Vendas no período |
+| --- | ---: |
+| Loja E | 21.000 |
+| Loja B | 18.000 |
+| Loja D | 15.000 |
+| Loja A | 12.000 |
+| Loja C | 9.000 |
+| **Total** | **75.000** |
+
+A média é de **15.000 por loja**. As lojas E e B concentram **52%** do total; a loja C é o principal ponto de atenção em relação à média.
+
+## Dados e metodologia
+
+O arquivo `data/sales.csv` contém uma distribuição mensal e metas criada para demonstrar o filtro por período e os indicadores do dashboard. A análise original fornecia apenas os totais consolidados por loja; portanto, os valores mensais e as metas **são ilustrativos e não devem ser interpretados como registros históricos reais**. Os valores são exibidos em reais (R$) no dashboard.
+
+Para usar dados próprios, substitua o CSV mantendo as colunas `loja`, `mes`, `vendas` e `meta`. Use datas no formato `AAAA-MM` e valores numéricos sem separadores de milhar.
+
+## Executar localmente
+
+Requer Python 3; não há dependências externas.
 
 ```bash
 python3 -m http.server 4173
 ```
 
-Acesse `http://localhost:4173`.
-
-Para gerar o resumo executivo no terminal:
+Abra `http://localhost:4173` no navegador. Para gerar o relatório no terminal:
 
 ```bash
 python3 scripts/analyze.py
 ```
 
-## Estrutura
+Para rodar os testes:
 
-- `index.html`: estrutura semantica e acessivel do dashboard
-- `styles.css`: layout responsivo e estados visuais
-- `app.js`: leitura dos dados, filtros e calculos no navegador
-- `data/sales.csv`: base mensal utilizada pela interface
-- `scripts/analyze.py`: analise reutilizavel em Python
-- `tests/test_analyze.py`: testes dos indicadores principais
+```bash
+python3 -m unittest discover -s tests -v
+```
 
-## Dados
+## Tecnologias
 
-Cada registro representa o volume de vendas e a meta de uma loja em um mes. Os totais consolidados correspondem ao periodo original de Jan-Mar 2025.
+HTML · CSS · JavaScript · Python · CSV · GitHub Pages
+
+## Estrutura do projeto
+
+| Caminho | Descrição |
+| --- | --- |
+| `index.html`, `styles.css`, `app.js` | Interface, estilos e visualizações interativas |
+| `data/sales.csv` | Dados demonstrativos de vendas e metas |
+| `scripts/analyze.py` | Análise e relatório de linha de comando |
+| `tests/test_analyze.py` | Testes dos cálculos e indicadores |
+| `.github/workflows/pages.yml` | Publicação automática no GitHub Pages |
+
+## English summary
+
+This portfolio project demonstrates **sales data analysis**, **business intelligence**, and **data visualization** with an interactive store performance dashboard. It includes monthly filters, KPIs, rankings, sample CSV data, a Python CLI report, and automated tests. The monthly figures and targets are illustrative; only the consolidated store totals come from the original analysis.
